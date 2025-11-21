@@ -1,74 +1,1527 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Printelligence — Look More Professional, Grow Your Business</title>
-  <link rel="stylesheet" href="styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Printelligence | Premium Luxury Printing & Design</title>
+    <meta name="description" content="World's most premium printing service. Luxury business cards, invitations, marketing materials with exquisite craftsmanship.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --deep-blue: #0a1a35;
+            --medium-blue: #1a2d53;
+            --light-blue: #2a3f6f;
+            --silver: #e8e8e8;
+            --light-silver: #f5f5f5;
+            --accent-silver: #c0c0c0;
+            --gold: #d4af37;
+            --text-light: #ffffff;
+            --text-dark: #333333;
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--light-silver);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--deep-blue) 0%, var(--medium-blue) 100%);
+            color: var(--text-light);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+            color: var(--silver);
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--silver) 0%, var(--light-silver) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            color: var(--silver);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+            font-size: 1.05rem;
+        }
+
+        nav a:hover {
+            color: var(--text-light);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--silver);
+            transition: var(--transition);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .cart-icon, .user-icon {
+            font-size: 1.3rem;
+            color: var(--silver);
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--gold);
+            color: var(--deep-blue);
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .cart-icon:hover, .user-icon:hover {
+            color: var(--text-light);
+            transform: translateY(-2px);
+        }
+
+        .cta-button {
+            background: linear-gradient(to right, var(--silver) 0%, var(--accent-silver) 100%);
+            color: var(--deep-blue);
+            border: none;
+            padding: 0.9rem 2rem;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(10, 26, 53, 0.85), rgba(10, 26, 53, 0.9)), url('https://images.unsplash.com/photo-1615529163332-c8936c136167?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            color: var(--text-light);
+            position: relative;
+            overflow: hidden;
+            margin-top: 80px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            z-index: 2;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            color: var(--silver);
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .hero-button {
+            padding: 1.1rem 2.5rem;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-block;
+            font-size: 1.1rem;
+        }
+
+        .primary-button {
+            background: linear-gradient(to right, var(--silver) 0%, var(--accent-silver) 100%);
+            color: var(--deep-blue);
+            border: none;
+        }
+
+        .secondary-button {
+            background: transparent;
+            color: var(--silver);
+            border: 2px solid var(--silver);
+        }
+
+        .primary-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        .secondary-button:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+
+        .floating-element {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .floating-element:nth-child(1) {
+            width: 100px;
+            height: 100px;
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .floating-element:nth-child(2) {
+            width: 70px;
+            height: 70px;
+            top: 60%;
+            left: 80%;
+            animation-delay: 2s;
+        }
+
+        .floating-element:nth-child(3) {
+            width: 120px;
+            height: 120px;
+            top: 40%;
+            left: 85%;
+            animation-delay: 4s;
+        }
+
+        /* Premium Experience Section */
+        .premium-experience {
+            padding: 6rem 0;
+            background: linear-gradient(to bottom, var(--light-silver) 0%, #ffffff 100%);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            color: var(--deep-blue);
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--gold);
+        }
+
+        .section-header p {
+            color: var(--light-blue);
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2.5rem 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+            text-align: center;
+            border-top: 4px solid var(--silver);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 0;
+            background: linear-gradient(135deg, var(--deep-blue) 0%, var(--medium-blue) 100%);
+            transition: var(--transition);
+            z-index: 0;
+        }
+
+        .feature-card:hover::before {
+            height: 100%;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-card:hover .feature-icon,
+        .feature-card:hover h3,
+        .feature-card:hover p {
+            color: var(--text-light);
+            position: relative;
+            z-index: 1;
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--light-blue);
+            margin-bottom: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .feature-card h3 {
+            color: var(--deep-blue);
+            margin-bottom: 1.2rem;
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .feature-card p {
+            color: var(--medium-blue);
+            transition: var(--transition);
+        }
+
+        /* Category Showcase */
+        .category-showcase {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, var(--deep-blue) 0%, var(--medium-blue) 100%);
+            color: var(--text-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-showcase::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1557804506-669a67965ba0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1974&q=80');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.1;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .category-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 0;
+            background: rgba(255, 255, 255, 0.15);
+            transition: var(--transition);
+            z-index: 0;
+        }
+
+        .category-card:hover::before {
+            height: 100%;
+        }
+
+        .category-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .category-image {
+            height: 240px;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.7s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .category-card:hover .category-image {
+            transform: scale(1.08);
+        }
+
+        .category-content {
+            padding: 2rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            z-index: 1;
+        }
+
+        .category-content h3 {
+            color: var(--silver);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .category-content p {
+            color: var(--accent-silver);
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+
+        .category-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--accent-silver);
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Best Sellers */
+        .best-sellers {
+            padding: 6rem 0;
+            background: white;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-image {
+            height: 240px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--gold);
+            color: var(--deep-blue);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        .product-content {
+            padding: 1.8rem;
+        }
+
+        .product-content h3 {
+            color: var(--deep-blue);
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .product-content p {
+            color: var(--medium-blue);
+            font-size: 0.95rem;
+            margin-bottom: 1.2rem;
+            line-height: 1.6;
+        }
+
+        .product-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price {
+            font-weight: 600;
+            color: var(--deep-blue);
+            font-size: 1.3rem;
+        }
+
+        /* Pricing Tiers */
+        .pricing-tiers {
+            padding: 6rem 0;
+            background: linear-gradient(to bottom, #ffffff 0%, var(--light-silver) 100%);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .pricing-card {
+            background: white;
+            border-radius: 15px;
+            padding: 3rem 2.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+            text-align: center;
+            position: relative;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .pricing-card.featured {
+            transform: scale(1.05);
+            border-top: 4px solid var(--gold);
+            z-index: 1;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-15px);
+        }
+
+        .pricing-card.featured:hover {
+            transform: scale(1.05) translateY(-15px);
+        }
+
+        .pricing-header {
+            margin-bottom: 2.5rem;
+        }
+
+        .pricing-name {
+            font-size: 1.6rem;
+            color: var(--deep-blue);
+            margin-bottom: 0.8rem;
+        }
+
+        .pricing-price {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--deep-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .pricing-desc {
+            color: var(--medium-blue);
+            font-size: 1rem;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 2.5rem;
+            text-align: left;
+        }
+
+        .pricing-features li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .pricing-features li i {
+            color: var(--gold);
+            margin-right: 12px;
+            font-size: 1.1rem;
+        }
+
+        /* Design Studio */
+        .design-studio {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, var(--deep-blue) 0%, var(--medium-blue) 100%);
+            color: var(--text-light);
+        }
+
+        .studio-container {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 3rem;
+        }
+
+        .studio-toolbar {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .toolbar-section {
+            margin-bottom: 2.5rem;
+        }
+
+        .toolbar-section h3 {
+            color: var(--silver);
+            margin-bottom: 1.2rem;
+            font-size: 1.2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding-bottom: 0.5rem;
+        }
+
+        .tool-option {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 0.8rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tool-option:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(5px);
+        }
+
+        .studio-preview {
+            background: white;
+            border-radius: 15px;
+            min-height: 600px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-dark);
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .preview-area {
+            width: 100%;
+            height: 450px;
+            border: 2px dashed var(--accent-silver);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2.5rem;
+            background: var(--light-silver);
+        }
+
+        .ai-assist {
+            background: linear-gradient(to right, var(--silver) 0%, var(--accent-silver) 100%);
+            color: var(--deep-blue);
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 0 auto;
+            transition: var(--transition);
+            font-size: 1.1rem;
+        }
+
+        .ai-assist:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 6rem 0;
+            background: linear-gradient(to bottom, var(--light-silver) 0%, #ffffff 100%);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .testimonial-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            color: var(--medium-blue);
+            line-height: 1.7;
+            position: relative;
+        }
+
+        .testimonial-text::before {
+            content: '"';
+            font-size: 4rem;
+            color: var(--gold);
+            position: absolute;
+            top: -20px;
+            left: -10px;
+            opacity: 0.3;
+            font-family: Georgia, serif;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .author-info h4 {
+            margin-bottom: 0.3rem;
+            color: var(--deep-blue);
+        }
+
+        .author-info p {
+            color: var(--medium-blue);
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--deep-blue);
+            color: var(--text-light);
+            padding: 5rem 0 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-column h3 {
+            color: var(--silver);
+            margin-bottom: 1.8rem;
+            font-size: 1.3rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 1rem;
+        }
+
+        .footer-column ul li a {
+            color: var(--accent-silver);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--silver);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.2rem;
+            margin-top: 1.8rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--silver);
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--silver);
+            color: var(--deep-blue);
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 3rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--accent-silver);
+            font-size: 0.95rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-25px) rotate(5deg);
+            }
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .hero h1 {
+                font-size: 3.2rem;
+            }
+            
+            .studio-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+            
+            .pricing-card.featured:hover {
+                transform: translateY(-15px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1.2rem;
+            }
+
+            nav ul {
+                gap: 1.2rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero {
+                margin-top: 140px;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .features-grid, .category-grid, .products-grid, .footer-grid, .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-header h2 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="brand">
-      <img src="assets/logo.svg" alt="Printelligence logo" class="logo"/>
-      <h1>Printelligence</h1>
-    </div>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="products.html">Products</a>
-      <a href="designer.html">Design Studio</a>
-      <a href="checkout.html" class="cta">Start Order</a>
-    </nav>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div class="hero-left">
-        <h2>Look More Professional, Grow Your Business</h2>
-        <p>Premium printing for Indian small businesses — transparent pricing, faster delivery, premium materials.</p>
-        <form class="quick-search" action="products.html">
-          <input placeholder="Search products or tell us your business e.g. restaurant" aria-label="search">
-          <button>Find</button>
-        </form>
-        <div class="trust">
-          <p>Trusted by <strong>50,000+</strong> Indian businesses</p>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-crown"></i>
+                </div>
+                <div class="logo-text">Printelligence</div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#categories">Categories</a></li>
+                    <li><a href="#design-studio">Design Studio</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <div class="user-icon">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </div>
+                <a href="#quote" class="cta-button">Get Quote</a>
+            </div>
         </div>
-      </div>
-      <div class="hero-right">
-        <img src="assets/hero-sample.svg" alt="sample products preview" />
-      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <h1>Where Luxury Meets Precision in Printing</h1>
+            <p>Experience the pinnacle of premium printing with our exclusive deep blue and silver collection. Meticulously crafted for brands that demand nothing but excellence.</p>
+            <div class="hero-buttons">
+                <a href="#categories" class="hero-button primary-button">Explore Collection</a>
+                <a href="#design-studio" class="hero-button secondary-button">Start Designing</a>
+            </div>
+        </div>
+        <div class="floating-elements">
+            <div class="floating-element"></div>
+            <div class="floating-element"></div>
+            <div class="floating-element"></div>
+        </div>
     </section>
 
-    <section class="features">
-      <h3>What makes Printelligence different</h3>
-      <div class="grid">
-        <div class="card"><h4>All-in Pricing</h4><p>No hidden costs — GST and delivery shown up front.</p></div>
-        <div class="card"><h4>Design Quality AI</h4><p>AI suggests improvements & gives a Design Score.</p></div>
-        <div class="card"><h4>Instant Sample Kit</h4><p>Order paper samples for ₹99 before you print.</p></div>
-        <div class="card"><h4>Local Printer Network</h4><p>Faster metro deliveries in 48 hours.</p></div>
-      </div>
+    <!-- Premium Experience Section -->
+    <section class="premium-experience">
+        <div class="container">
+            <div class="section-header">
+                <h2>Uncompromising Excellence</h2>
+                <p>Our luxury printing services redefine industry standards with meticulous attention to detail, premium materials, and unparalleled craftsmanship.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h3>Premium Materials</h3>
+                    <p>Only the finest papers, specialty inks, and luxury finishes selected for their superior quality and exquisite tactile experience.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3>Artisan Craftsmanship</h3>
+                    <p>Each piece is meticulously crafted by our master artisans with decades of experience and an unwavering commitment to perfection.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <h3>White-Glove Service</h3>
+                    <p>From consultation to delivery, experience our premium concierge service with expedited luxury shipping and personal attention.</p>
+                </div>
+            </div>
+        </div>
     </section>
 
-    <section class="product-finder">
-      <h3>Most popular for your business</h3>
-      <div class="chips">
-        <a href="products.html?type=restaurant">Restaurant</a>
-        <a href="products.html?type=consultant">Consultant</a>
-        <a href="products.html?type=startup">Startup</a>
-        <a href="products.html?type=retailer">Retail</a>
-      </div>
+    <!-- Category Showcase -->
+    <section class="category-showcase" id="categories">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Luxury Collections</h2>
+                <p>Explore our curated categories of premium printing products, each designed to make a powerful and lasting impression.</p>
+            </div>
+            <div class="category-grid">
+                <div class="category-card">
+                    <div class="category-image" style="background-image: url('https://images.unsplash.com/photo-1544787219-7f47ccb76574?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="category-content">
+                        <h3>Business Stationery</h3>
+                        <p>Elevate your corporate identity with premium business cards, letterheads, envelopes, and corporate kits crafted from the finest materials.</p>
+                        <div class="category-stats">
+                            <div class="stat">
+                                <i class="fas fa-clock"></i>
+                                <span>3-5 day delivery</span>
+                            </div>
+                            <div class="stat">
+                                <i class="fas fa-star"></i>
+                                <span>Premium quality</span>
+                            </div>
+                        </div>
+                        <a href="#" class="cta-button">Explore Collection</a>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <div class="category-image" style="background-image: url('https://images.unsplash.com/photo-1587334984665-04c1dc5762c7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="category-content">
+                        <h3>Invitations & Events</h3>
+                        <p>Make every occasion unforgettable with our exquisite wedding invitations, event stationery, and celebration suites featuring luxurious textures.</p>
+                        <div class="category-stats">
+                            <div class="stat">
+                                <i class="fas fa-clock"></i>
+                                <span>5-7 day delivery</span>
+                            </div>
+                            <div class="stat">
+                                <i class="fas fa-star"></i>
+                                <span>Custom designs</span>
+                            </div>
+                        </div>
+                        <a href="#" class="cta-button">Explore Collection</a>
+                    </div>
+                </div>
+                <div class="category-card">
+                    <div class="category-image" style="background-image: url('https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="category-content">
+                        <h3>Marketing Materials</h3>
+                        <p>Premium brochures, catalogs, flyers, and promotional materials that command attention with sophisticated design and metallic finishes.</p>
+                        <div class="category-stats">
+                            <div class="stat">
+                                <i class="fas fa-clock"></i>
+                                <span>4-6 day delivery</span>
+                            </div>
+                            <div class="stat">
+                                <i class="fas fa-star"></i>
+                                <span>Brand enhancement</span>
+                            </div>
+                        </div>
+                        <a href="#" class="cta-button">Explore Collection</a>
+                    </div>
+                </div>
+            </div>
+        </div>
     </section>
 
-    <section class="callout">
-      <h3>Complete Business Kit</h3>
-      <p>Business Cards + Letterhead + Envelopes — curated and bundled to look consistent.</p>
-      <a href="products.html#kits" class="btn">Explore Kits</a>
+    <!-- Best Sellers -->
+    <section class="best-sellers">
+        <div class="container">
+            <div class="section-header">
+                <h2>Signature Collections</h2>
+                <p>Discover our most sought-after premium printing products loved by luxury brands and discerning clients worldwide.</p>
+            </div>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image" style="background-image: url('https://images.unsplash.com/photo-1600857062245-9cd22668d3b5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2068&q=80');">
+                        <div class="product-badge">BEST SELLER</div>
+                    </div>
+                    <div class="product-content">
+                        <h3>Platinum Business Cards</h3>
+                        <p>Luxury letterpress business cards with silver foil stamping on heavyweight cotton paper. Includes premium rounded corners and spot UV coating.</p>
+                        <div class="product-price">
+                            <span class="price">From ₹1,299</span>
+                            <a href="#" class="cta-button">Customize</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image" style="background-image: url('https://images.unsplash.com/photo-1551135042-36c93c0365e5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');">
+                        <div class="product-badge">TRENDING</div>
+                    </div>
+                    <div class="product-content">
+                        <h3>Royal Wedding Suite</h3>
+                        <p>Elegant deep blue and silver wedding invitations with custom calligraphy, wax seals, and matching RSVP cards in luxury presentation box.</p>
+                        <div class="product-price">
+                            <span class="price">From ₹3,499</span>
+                            <a href="#" class="cta-button">Customize</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image" style="background-image: url('https://images.unsplash.com/photo-1588666309990-d68f08e3d4a6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2055&q=80');">
+                        <div class="product-badge">PREMIUM</div>
+                    </div>
+                    <div class="product-content">
+                        <h3>Executive Portfolio</h3>
+                        <p>Premium matte finish catalog with silver metallic accents, layflat binding, and custom embossed cover. Perfect for luxury brand presentations.</p>
+                        <div class="product-price">
+                            <span class="price">From ₹2,899</span>
+                            <a href="#" class="cta-button">Customize</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </section>
-  </main>
 
-  <footer>
-    <p>© Printelligence — Premium printing for Indian small businesses</p>
-  </footer>
+    <!-- Pricing Tiers -->
+    <section class="pricing-tiers" id="pricing">
+        <div class="container">
+            <div class="section-header">
+                <h2>Premium Printing Tiers</h2>
+                <p>Select the perfect printing solution for your needs with our transparent, value-driven pricing tiers.</p>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3 class="pricing-name">Essential</h3>
+                        <div class="pricing-price">₹299</div>
+                        <p class="pricing-desc">Perfect for small projects and personal use</p>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Standard Paper Quality</li>
+                        <li><i class="fas fa-check"></i> Basic Design Templates</li>
+                        <li><i class="fas fa-check"></i> 5-7 Business Days Delivery</li>
+                        <li><i class="fas fa-check"></i> Email Support</li>
+                        <li><i class="fas fa-check"></i> Digital Proof</li>
+                    </ul>
+                    <a href="#" class="cta-button">Select Plan</a>
+                </div>
+                <div class="pricing-card featured">
+                    <div class="pricing-header">
+                        <h3 class="pricing-name">Professional</h3>
+                        <div class="pricing-price">₹899</div>
+                        <p class="pricing-desc">Ideal for small businesses and professionals</p>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Premium Paper Quality</li>
+                        <li><i class="fas fa-check"></i> Advanced Design Templates</li>
+                        <li><i class="fas fa-check"></i> 3-5 Business Days Delivery</li>
+                        <li><i class="fas fa-check"></i> Priority Phone & Email Support</li>
+                        <li><i class="fas fa-check"></i> Basic Foil Stamping</li>
+                        <li><i class="fas fa-check"></i> Physical Proof</li>
+                    </ul>
+                    <a href="#" class="cta-button">Select Plan</a>
+                </div>
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3 class="pricing-name">Luxury</h3>
+                        <div class="pricing-price">₹2,499</div>
+                        <p class="pricing-desc">For luxury brands and exclusive events</p>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Luxury Paper & Materials</li>
+                        <li><i class="fas fa-check"></i> Custom Design Service</li>
+                        <li><i class="fas fa-check"></i> 1-2 Business Days Delivery</li>
+                        <li><i class="fas fa-check"></i> Dedicated Account Manager</li>
+                        <li><i class="fas fa-check"></i> Premium Foil Stamping & Embossing</li>
+                        <li><i class="fas fa-check"></i> White Glove Delivery</li>
+                        <li><i class="fas fa-check"></i> Premium Packaging</li>
+                    </ul>
+                    <a href="#" class="cta-button">Select Plan</a>
+                </div>
+            </div>
+        </div>
+    </section>
 
-  <script src="app.js"></script>
+    <!-- Design Studio -->
+    <section class="design-studio" id="design-studio">
+        <div class="container">
+            <div class="section-header">
+                <h2>AI-Powered Design Studio</h2>
+                <p>Create stunning, professional designs with our intuitive design tools and premium templates powered by artificial intelligence.</p>
+            </div>
+            <div class="studio-container">
+                <div class="studio-toolbar">
+                    <div class="toolbar-section">
+                        <h3>Templates</h3>
+                        <div class="tool-option">
+                            <i class="fas fa-id-card"></i>
+                            <span>Business Cards</span>
+                        </div>
+                        <div class="tool-option">
+                            <i class="fas fa-envelope"></i>
+                            <span>Invitations</span>
+                        </div>
+                        <div class="tool-option">
+                            <i class="fas fa-brochure"></i>
+                            <span>Brochures</span>
+                        </div>
+                        <div class="tool-option">
+                            <i class="fas fa-tags"></i>
+                            <span>Labels & Stickers</span>
+                        </div>
+                    </div>
+                    <div class="toolbar-section">
+                        <h3>Design Tools</h3>
+                        <div class="tool-option">
+                            <i class="fas fa-font"></i>
+                            <span>Text Editor</span>
+                        </div>
+                        <div class="tool-option">
+                            <i class="fas fa-upload"></i>
+                            <span>Image Upload</span>
+                        </div>
+                        <div class="tool-option">
+                            <i class="fas fa-shapes"></i>
+                            <span>Shapes & Icons</span>
+                        </div>
+                        <div class="tool-option">
+                            <i class="fas fa-palette"></i>
+                            <span>Backgrounds</span>
+                        </div>
+                    </div>
+                    <div class="toolbar-section">
+                        <h3>Premium Effects</h3>
+                        <div class="tool-option">
+                            <i class="fas fa-sparkles"></i>
+                            <span>Foil Stamping</span>
+                        </div>
+                        <div class="tool-option">
+                            <i class="fas fa-text-height"></i>
+                            <span>Embossing</span>
+                        </div>
+                        <div class="tool-option">
+                            <i class="fas fa-sun"></i>
+                            <span>Spot UV</span>
+                        </div>
+                        <div class="tool-option">
+                            <i class="fas fa-cut"></i>
+                            <span>Die Cutting</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="studio-preview">
+                    <div class="preview-area">
+                        <p>Drag and drop your design here or choose a template to get started</p>
+                    </div>
+                    <button class="ai-assist">
+                        <i class="fas fa-magic"></i> AI Design Assistant
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2>Client Testimonials</h2>
+                <p>Discover why luxury brands and discerning clients trust Printelligence for their premium printing needs.</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        The quality of our corporate stationery from Printelligence has elevated our brand perception significantly. The attention to detail is exceptional.
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar" style="background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80');"></div>
+                        <div class="author-info">
+                            <h4>Robert Chen</h4>
+                            <p>CEO, Sterling Financial</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        Our wedding invitations were absolutely stunning. The silver foil detailing and premium paper made our special day even more memorable.
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar" style="background-image: url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80');"></div>
+                        <div class="author-info">
+                            <h4>Sophia Williams</h4>
+                            <p>Bride, Luxury Wedding</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        The marketing materials for our luxury product launch exceeded expectations. The print quality and finishing details are unparalleled.
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar" style="background-image: url('https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80');"></div>
+                        <div class="author-info">
+                            <h4>Michael Rodriguez</h4>
+                            <p>Marketing Director, Prestige Brands</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>Printelligence</h3>
+                    <p style="color: var(--accent-silver); margin-bottom: 1.5rem;">Elevating brands through premium luxury printing since 2012. Crafting excellence for discerning clients worldwide.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Products</h3>
+                    <ul>
+                        <li><a href="#">Business Stationery</a></li>
+                        <li><a href="#">Marketing Materials</a></li>
+                        <li><a href="#">Packaging & Labels</a></li>
+                        <li><a href="#">Invitations & Events</a></li>
+                        <li><a href="#">Luxury Books & Catalogs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="#">Design Studio</a></li>
+                        <li><a href="#">Custom Printing</a></li>
+                        <li><a href="#">Brand Consulting</a></li>
+                        <li><a href="#">Bulk Orders</a></li>
+                        <li><a href="#">White Glove Delivery</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Shipping & Returns</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Printelligence. All rights reserved. Crafted with excellence for the discerning client.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Enhanced shopping cart functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const cartIcon = document.querySelector('.cart-icon');
+            const cartCount = document.querySelector('.cart-count');
+            let itemCount = 0;
+            
+            // Update cart count with animation
+            function updateCartCount() {
+                itemCount++;
+                cartCount.textContent = itemCount;
+                cartCount.style.display = 'flex';
+                
+                // Add animation
+                cartIcon.classList.add('pulse');
+                setTimeout(() => {
+                    cartIcon.classList.remove('pulse');
+                }, 500);
+            }
+            
+            // Add to cart buttons functionality
+            const addToCartButtons = document.querySelectorAll('.cta-button');
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    if (this.textContent.includes('Explore') || this.textContent.includes('Select Plan') || this.textContent.includes('AI Design')) return;
+                    e.preventDefault();
+                    updateCartCount();
+                    
+                    // Show added message with enhanced animation
+                    const originalText = this.textContent;
+                    this.textContent = 'Added!';
+                    this.style.background = 'var(--gold)';
+                    this.style.color = 'var(--deep-blue)';
+                    
+                    setTimeout(() => {
+                        this.textContent = originalText;
+                        this.style.background = '';
+                        this.style.color = '';
+                    }, 1500);
+                });
+            });
+            
+            // Enhanced smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        const headerOffset = 100;
+                        const elementPosition = target.getBoundingClientRect().top;
+                        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                        window.scrollTo({
+                            top: offsetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Advanced animation on scroll for elements
+            const animatedElements = document.querySelectorAll('.feature-card, .category-card, .product-card, .pricing-card, .testimonial-card');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            animatedElements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                observer.observe(el);
+            });
+
+            // Parallax effect for category section
+            window.addEventListener('scroll', function() {
+                const scrolled = window.pageYOffset;
+                const parallax = document.querySelector('.category-showcase');
+                if (parallax) {
+                    const rate = scrolled * -0.5;
+                    parallax.style.backgroundPosition = `center ${rate}px`;
+                }
+            });
+
+            // Add CSS for pulse animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes pulse {
+                    0% { transform: scale(1); }
+                    50% { transform: scale(1.1); }
+                    100% { transform: scale(1); }
+                }
+                .pulse {
+                    animation: pulse 0.5s ease;
+                }
+            `;
+            document.head.appendChild(style);
+        });
+    </script>
 </body>
 </html>
